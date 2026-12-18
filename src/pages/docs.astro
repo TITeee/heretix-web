@@ -201,6 +201,19 @@ heretix-cli detect --scan-path .</code></pre>
             </div>
 
             <div>
+              <h3 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartRemediateTitle}</h3>
+              <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartRemediateDesc}</p>
+              <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code>export HERETIX_MANAGEMENT_URL=https://&lt;management-host&gt;
+export HERETIX_MANAGEMENT_TOKEN=&lt;access token&gt;
+
+<span class="text-code-mute"># Show the plan and try it: nothing changes</span>
+sudo -E heretix-cli remediate
+
+<span class="text-code-mute"># Apply, after one confirmation (--yes to skip it, e.g. from cron)</span>
+sudo -E heretix-cli remediate --apply</code></pre>
+            </div>
+
+            <div>
               <h3 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartGithubTitle}</h3>
               <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartGithubDesc}</p>
               <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code><span class="text-code-mute"># Submit the SBOM to the GitHub Dependency Submission API</span>
