@@ -42,7 +42,7 @@ export const en = {
   assetsNetworkTitle: 'Network devices & appliances',
   assetsNetworkDesc: 'Firewalls, VPN gateways, and security appliances from Fortinet, Palo Alto Networks, Cisco, Sophos, SonicWall, Broadcom/VMware, Check Point, Ivanti, and Citrix NetScaler.',
   assetsOsTitle: 'Server operating systems',
-  assetsOsDesc: 'RHEL (including RHEL 10), AlmaLinux, Rocky Linux, Oracle Linux, Debian, Ubuntu, and Alpine, matched against distro-specific advisory feeds. Windows Server 2016 to 2025 (beta), matched by OS build against Microsoft’s security updates, together with the .NET Framework, Exchange Server, and SQL Server on it.',
+  assetsOsDesc: 'RHEL (including RHEL 10), AlmaLinux, Rocky Linux, Oracle Linux, Debian, Ubuntu, and Alpine, matched against distro-specific advisory feeds. Windows Server 2016 to 2025, matched by OS build against Microsoft’s security updates, together with the .NET Framework, Exchange Server, and SQL Server on it.',
   assetsMiddlewareTitle: 'Middleware',
   assetsMiddlewareDesc: 'Apache HTTP Server, Apache Tomcat, nginx, Zabbix, Splunk, and Oracle products (WebLogic, Java SE, MySQL, E-Business Suite, and more via Oracle CPU).',
   assetsPackagesTitle: 'Language packages',
