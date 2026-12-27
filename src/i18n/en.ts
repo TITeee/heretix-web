@@ -129,6 +129,10 @@ export const en = {
   feature17Desc: 'heretix-cli resolves the dependencies dpkg, rpm, and apk record for each OS package, so a host’s SBOM carries its dependency graph as a lockfile scan does, with the packages nothing else depends on marked as direct.',
   feature18Title: 'Apply OS Updates from the Plan',
   feature18Desc: 'Run heretix-cli remediate on a Linux host (apt or dnf) to apply the OS updates heretix-management planned for it. It changes nothing without --apply, receives the updates as data rather than commands, never restarts or reboots, and says beforehand which updates could not be rolled back.',
+  feature19Title: 'Due Dates by Severity or BOD 26-04',
+  feature19Desc: 'Give each alert a due date by its severity, or by CISA’s BOD 26-04: 3, 14, or 60 days, or the next upgrade. The BOD 26-04 timeline follows whether the asset faces the internet, whether the CVE is in KEV, and CISA’s own assessment of it.',
+  feature20Title: 'Find Software Across Assets',
+  feature20Desc: 'Search the packages and installed programs of every asset in one table, by name, version, or tag. When a new vulnerability or a malicious release is announced, it shows which hosts have the software.',
   feature15Desc: 'For Debian, Ubuntu, and Alpine, heretix-cli records the source package and its version, which is what the distributions’ advisories name. Findings are collapsed per source package, and kernel-header and build-toolchain packages are tagged separately; on one measured image, --runtime-only cut findings from 1485 to 721 to 267.',
 
   // Detection comparisons
