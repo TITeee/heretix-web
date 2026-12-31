@@ -153,8 +153,9 @@ export const en = {
 
   // QuickStart (teaser on homepage)
   quickstartTitle: 'Quick Start',
-  quickstartTeaserDesc: 'Stand up heretix-api and heretix-management with Docker Compose, load vulnerability data, then scan your first host with heretix-cli.',
+  quickstartTeaserDesc: 'Stand up heretix-api and heretix-management with Docker Compose, and load vulnerability data. Then follow the first steps: one server, from its first scan to a fixed vulnerability, with screenshots.',
   quickstartTeaserCta: 'View the deploy guide',
+  quickstartTeaserGuideCta: 'See the first steps',
   quickstartNowTitle: 'Check a host or image now',
   quickstartNowDesc: 'Scan this machine or a container image and read the findings in the terminal. The scan asks heretix-api, which runs on a server of its own, so pass its address with --api-url (port 5000) and its API key. Scanning the whole host runs as root, since it also reads which packages the running processes have loaded; --process-info=off leaves that out and needs no root, and an image needs none.',
   quickstartTrackTitle: 'Track findings in heretix-management',
@@ -181,6 +182,11 @@ export const en = {
   docsTitle: 'Docs',
   docsSubtitle: 'Everything needed to self-host heretix: stand up the API and console, load vulnerability data, then start scanning.',
 
+  docsMenuOpen: 'Docs menu',
+  docsMenuSetup: 'Set up',
+  docsMenuGuide: 'First steps',
+  docsMenuUseCases: 'Use cases',
+  docsMenuCli: 'Command line',
   docsNavRequirements: 'Requirements',
   docsNavDeployApi: 'Deploy heretix-api',
   docsNavImportData: 'Import vulnerability data',
@@ -232,6 +238,8 @@ export const en = {
   docsDeployManagementStep4Note: 'Not part of the initial setup. Run it whenever you want to pick up new changes. Database migrations run automatically on container start; the seed command from step 2 only needs to run once.',
 
   docsQuickstartTitle: 'Quick Start (CLI)',
+  docsQuickstartMetaTitle: 'Quick Start (CLI) | heretix Docs',
+  docsQuickstartMetaDescription: 'The heretix-cli commands for checking a host, tracking it in heretix-management, failing a CI build, and applying fixes.',
   docsQuickstartDesc: 'With both services running, pick what you want to do: check a host now, track findings in heretix-management, fail a CI build, or send them to GitHub.',
   docsQuickstartInstallNote: 'Download the heretix-cli binary for your platform (Linux amd64/arm64, macOS arm64, Windows amd64) from the',
   docsQuickstartInstallLink: 'releases page',

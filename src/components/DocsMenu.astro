@@ -1,0 +1,59 @@
+---
+import { en as t } from '../i18n/en';
+import { guide, useCases, type GuidePageLink } from '../guide';
+
+interface Props {
+  /** The page being read: a guide page's slug or 'cli'; none on Docs itself. */
+  slug?: string;
+}
+
+const { slug } = Astro.props;
+const docs = `${import.meta.env.BASE_URL}/docs`;
+
+const pages = (list: GuidePageLink[]) =>
+  list.map((p) => ({ href: `${docs}/guide/${p.slug}`, label: p.title, current: p.slug === slug }));
+
+const groups = [
+  {
+    title: t.docsMenuSetup,
+    items: [
+      { href: `${docs}#requirements`, label: t.docsNavRequirements },
+      { href: `${docs}#deploy-api`, label: t.docsNavDeployApi },
+      { href: `${docs}#import-data`, label: t.docsNavImportData },
+      { href: `${docs}#deploy-management`, label: t.docsNavDeployManagement },
+    ],
+  },
+  {
+    title: t.docsMenuGuide,
+    items: pages(guide),
+  },
+  {
+    title: t.docsMenuUseCases,
+    items: pages(useCases),
+  },
+  {
+    title: t.docsMenuCli,
+    items: [{ href: `${docs}/cli`, label: t.docsNavQuickstart, current: slug === 'cli' }],
+  },
+];
+---
+
+<div class="flex flex-col gap-7 text-sm">
+  {groups.map((g) => (
+    <div>
+      <div class="text-base font-semibold text-ink mb-2">{g.title}</div>
+      <div class="flex flex-col border-l border-line">
+        {g.items.map((item) => (
+          <a
+            href={item.href}
+            aria-current={item.current ? 'page' : undefined}
+            class:list={[
+              '-ml-px border-l-2 pl-4 py-1 transition-colors',
+              item.current ? 'border-accent text-accent font-medium' : 'border-transparent text-ink-dim hover:text-ink hover:border-line-strong',
+            ]}
+          >{item.label}</a>
+        ))}
+      </div>
+    </div>
+  ))}
+</div>

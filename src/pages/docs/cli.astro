@@ -1,0 +1,99 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+import { en as t } from '../../i18n/en';
+---
+
+<DocsLayout title={t.docsQuickstartMetaTitle} description={t.docsQuickstartMetaDescription} slug="cli">
+    <h1 class="flex items-center gap-3 flex-wrap text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-3">
+      {t.docsQuickstartTitle}
+      <a href="https://github.com/TITeee/heretix-cli" target="_blank" rel="noopener noreferrer" class="font-mono text-xs font-normal tracking-normal text-ink-mute hover:text-accent transition-colors">GitHub</a>
+    </h1>
+    <p class="text-ink-dim leading-relaxed mb-6">
+      {t.docsQuickstartDesc}
+      {' '}{t.docsQuickstartInstallNote}{' '}
+      <a href="https://github.com/TITeee/heretix-cli/releases/latest" target="_blank" rel="noopener noreferrer" class="text-accent hover:opacity-80 transition-opacity">{t.docsQuickstartInstallLink}</a>
+      {t.docsQuickstartInstallNotePost}
+    </p>
+
+    <div class="flex flex-col gap-10">
+      <div>
+        <h2 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartNowTitle}</h2>
+        <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartNowDesc}</p>
+        <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code><span class="text-code-mute"># The API key can also be passed with --api-key</span>
+export HERETIX_API_KEY=&lt;your key&gt;
+
+<span class="text-code-mute"># Scan this host, as root (-E keeps HERETIX_API_KEY)</span>
+sudo -E heretix-cli scan --api-url http://&lt;api-host&gt;:5000
+
+<span class="text-code-mute"># Scan a container image</span>
+heretix-cli scan --image nginx:latest --api-url http://&lt;api-host&gt;:5000</code></pre>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartTrackTitle}</h2>
+        <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartTrackDesc}</p>
+        <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code><span class="text-code-mute"># By hand: write the host's SBOM as root, then import sbom.json on the Assets page</span>
+sudo heretix-cli collect --output sbom.json
+
+<span class="text-code-mute"># From the command line or CI: send it with an access token</span>
+export HERETIX_MANAGEMENT_URL=https://heretix.example.com
+export HERETIX_MANAGEMENT_TOKEN=&lt;access token&gt;
+heretix-cli collect --image myapp:1.0 --name myapp --output sbom.json
+heretix-cli upload sbom.json</code></pre>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartCiTitle}</h2>
+        <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartCiDesc}</p>
+        <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code><span class="text-code-mute"># Fail the step on findings with a CVSS score of 7.0 or higher
+# (HERETIX_API_KEY set as a CI secret)</span>
+heretix-cli scan --image myapp:latest --api-url http://&lt;api-host&gt;:5000 --severity 7.0
+
+<span class="text-code-mute"># Supply-chain checks only (offline, no API)</span>
+heretix-cli detect --scan-path .</code></pre>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartRemediateTitle}</h2>
+        <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartRemediateDesc}</p>
+        <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code>export HERETIX_MANAGEMENT_URL=https://&lt;management-host&gt;
+export HERETIX_MANAGEMENT_TOKEN=&lt;access token&gt;
+
+<span class="text-code-mute"># Show the plan and try it: nothing changes</span>
+sudo -E heretix-cli remediate
+
+<span class="text-code-mute"># Apply, after one confirmation (--yes to skip it, e.g. from cron)</span>
+sudo -E heretix-cli remediate --apply</code></pre>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartScheduleTitle}</h2>
+        <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartScheduleDesc}</p>
+        <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code><span class="text-code-mute"># Root runs it every night, so install it where only root can change it</span>
+sudo install -m 0755 heretix-cli /usr/local/bin/
+
+export HERETIX_MANAGEMENT_URL=https://&lt;management-host&gt;
+export HERETIX_MANAGEMENT_TOKEN=&lt;access token&gt;
+sudo -E /usr/local/bin/heretix-cli schedule on
+
+<span class="text-code-mute"># The next run, and how the last one ended</span>
+sudo /usr/local/bin/heretix-cli schedule status</code></pre>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-semibold text-ink tracking-tight mb-1">{t.quickstartGithubTitle}</h2>
+        <p class="text-ink-dim text-sm leading-relaxed mb-3">{t.quickstartGithubDesc}</p>
+        <pre class="rounded-lg bg-code border border-line p-4 text-sm text-code-ink overflow-x-auto"><code><span class="text-code-mute"># Submit the SBOM to the GitHub Dependency Submission API</span>
+heretix-cli submit sbom.json \
+  --token $GITHUB_TOKEN \
+  --repo owner/repo \
+  --sha $SHA \
+  --ref $REF</code></pre>
+      </div>
+    </div>
+
+    <p class="text-ink-mute text-sm mt-8 leading-relaxed">
+      {t.quickstartContribNote}
+      {' '}<a href="https://github.com/TITeee/heretix-cli/tree/main/contrib" target="_blank" rel="noopener noreferrer" class="text-accent hover:opacity-80 transition-opacity">contrib</a>
+    </p>
+</DocsLayout>

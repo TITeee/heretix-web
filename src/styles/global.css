@@ -104,3 +104,49 @@ html {
   font-size: 0.875rem;
   overflow-wrap: normal;
 }
+
+/* Text to type or say, such as a question to an AI agent. */
+.guide blockquote {
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--color-line);
+  border-left: 3px solid var(--color-accent);
+  border-radius: 0.5rem;
+  background: var(--color-bg-raised);
+}
+.guide blockquote p + p {
+  margin-top: 0.75rem;
+}
+
+/* Tables of the guide: they scroll by themselves on a phone. */
+.guide table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+.guide th,
+.guide td {
+  min-width: 9rem;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--color-line);
+  text-align: left;
+  vertical-align: top;
+}
+.guide th {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+
+/* Screenshots of the guide. */
+.guide img {
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 0.5rem;
+}
+
+/* A link to a section stops below the fixed header, not under it. */
+html {
+  scroll-padding-top: 5rem;
+}

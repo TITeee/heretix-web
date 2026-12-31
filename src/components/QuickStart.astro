@@ -1,5 +1,6 @@
 ---
 import { en as t } from '../i18n/en';
+import { guide } from '../guide';
 
 const base = import.meta.env.BASE_URL;
 ---
@@ -20,11 +21,19 @@ cd heretix-demo && docker compose up -d</code></pre>
     </div>
 
     <p class="text-ink-dim leading-relaxed mb-8">{t.quickstartTeaserDesc}</p>
-    <a
-      href={`${base}/docs`}
-      class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-accent hover:opacity-90 text-white font-semibold transition-opacity"
-    >
-      {t.quickstartTeaserCta}
-    </a>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a
+        href={`${base}/docs`}
+        class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg bg-accent hover:opacity-90 text-white font-semibold transition-opacity"
+      >
+        {t.quickstartTeaserCta}
+      </a>
+      <a
+        href={`${base}/docs/guide/${guide[0].slug}`}
+        class="inline-flex items-center justify-center px-7 py-3.5 rounded-lg border border-accent text-accent hover:bg-accent hover:text-white font-semibold transition-colors"
+      >
+        {t.quickstartTeaserGuideCta}
+      </a>
+    </div>
   </div>
 </section>

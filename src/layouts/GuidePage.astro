@@ -1,0 +1,31 @@
+---
+import DocsLayout from './DocsLayout.astro';
+import NextPage from '../components/NextPage.astro';
+import { guide, useCases } from '../guide';
+
+interface Props {
+  frontmatter: { slug: string; title: string; description: string };
+}
+
+const { frontmatter } = Astro.props;
+const at = guide.findIndex((p) => p.slug === frontmatter.slug);
+const isStep = at >= 0;
+// The last step leads to the first use case; a use case leads nowhere in particular.
+const next = isStep ? (guide[at + 1] ?? useCases[0]) : undefined;
+---
+
+<DocsLayout title={`${frontmatter.title} | heretix guide`} description={frontmatter.description} slug={frontmatter.slug}>
+  <article>
+    <div class="font-mono text-xs text-ink-mute mb-3">{isStep ? `First steps: ${at + 1} of ${guide.length}` : 'Use case'}</div>
+    <h1 class="text-3xl sm:text-4xl font-semibold text-ink tracking-tight mb-3">{frontmatter.title}</h1>
+    <p class="text-ink-dim leading-relaxed">{frontmatter.description}</p>
+    <div class="post guide mt-8">
+      <slot />
+    </div>
+    {next && (
+      <div class="mt-14">
+        <NextPage href={`${import.meta.env.BASE_URL}/docs/guide/${next.slug}`} title={next.title} />
+      </div>
+    )}
+  </article>
+</DocsLayout>
