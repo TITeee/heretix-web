@@ -1,0 +1,13 @@
+---
+interface Props {
+  href: string;
+  title: string;
+}
+
+const { href, title } = Astro.props;
+---
+
+<a href={href} class="block rounded-lg border border-line bg-bg-raised px-5 py-4 hover:border-line-strong transition-colors">
+  <span class="font-mono text-xs text-ink-mute">Next</span>
+  <span class="block text-ink font-semibold">{title} &rarr;</span>
+</a>
